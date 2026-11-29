@@ -228,6 +228,13 @@
   programs.alacritty = {
     enable = true;
     theme = "alabaster_dark";
+    settings.keyboard.bindings = [
+      {
+        key = "Return";
+        mods = "Shift";
+        chars = "\\u001b[13;2u";
+      }
+    ];
   };
 
   programs.obs-studio.enable = true;

@@ -94,11 +94,24 @@
     keyMode = "vi";
     focusEvents = true;
     extraConfig = ''
-      set -g @continuum-restore 'on'
+      set -s extended-keys on
+      set -as terminal-features 'xterm*:extkeys'
+      set -g extended-keys-format csi-u
     '';
     plugins = with pkgs.tmuxPlugins; [
-      resurrect
-      continuum
+      sensible
+      {
+        plugin = resurrect;
+        extraConfig = ''
+          set -g @resurrect-processes '"~nvim->nvim" "~opencode->opencode -c" "~npm run dev" "~yarn dev"'
+        '';
+      }
+      {
+        plugin = continuum;
+        extraConfig = ''
+          set -g @continuum-restore 'on'
+        '';
+      }
     ];
   };
 

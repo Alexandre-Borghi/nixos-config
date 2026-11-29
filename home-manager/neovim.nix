@@ -121,6 +121,7 @@
       web-devicons.enable = true;
       nvim-autopairs.enable = true;
       which-key.enable = true;
+      auto-session.enable = true;
     };
     lsp = {
       codelens.enable = true;
