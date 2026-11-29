@@ -116,4 +116,8 @@
   };
 
   programs.opencode.enable = true;
+  programs.claude-code = {
+    enable = true;
+    configDir = "${config.xdg.configHome}/claude";
+  };
 }
