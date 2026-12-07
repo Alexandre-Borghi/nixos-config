@@ -36,11 +36,6 @@
       cursorline = true; # Highlight the current line
       scrolloff = 8; # Keep 8 lines above and below the cursor
       undofile = true; # Enable persistent undo
-      completeopt = [
-        "menuone"
-        "popup"
-        "noinsert"
-      ]; # Options for completion menu
       winborder = "rounded"; # Use rounded borders for windows
     };
     clipboard.register = "unnamedplus";
@@ -136,15 +131,8 @@
     };
     lsp = {
       codelens.enable = true;
-      completion = {
-        enable = true;
-        settings = {
-          autotrigger = true;
-        };
-      };
       documentColor.enable = true;
       inlayHints.enable = true;
-      inlineCompletion.enable = true;
       linkedEditingRange.enable = true;
       onTypeFormatting.enable = true;
       semanticTokens.enable = true;
