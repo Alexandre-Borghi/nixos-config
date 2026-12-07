@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -63,22 +64,27 @@
     plugins = {
       fzf-lua.enable = true;
       lspconfig.enable = true;
-      lsp-format = {
+      conform-nvim = {
         enable = true;
         settings = {
-          # let Prettier handle formatting
-          typescript.exclude = [ "vtsls" ];
-          typescriptreact.exclude = [ "vtsls" ];
-          javascript.exclude = [ "vtsls" ];
-          javascriptreact.exclude = [ "vtsls" ];
-          vue.exclude = [ "vue_ls" ];
-        };
-      };
-
-      none-ls = {
-        enable = true;
-        sources = {
-          formatting.prettier.enable = true;
+          formatters_by_ft = lib.genAttrs [
+            "javascript"
+            "javascriptreact"
+            "typescript"
+            "typescriptreact"
+            "vue"
+            "css"
+            "scss"
+            "html"
+            "json"
+            "yaml"
+            "markdown"
+          ] (_: [ "prettier" ]);
+          default_format_opts.lsp_format = "fallback";
+          format_on_save = {
+            timeout_ms = 1000;
+            lsp_format = "fallback";
+          };
         };
       };
 
