@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 {
   imports = [
     inputs.nixvim.homeModules.nixvim
@@ -144,6 +149,7 @@
           config.settings."rust-analyzer".check.command = "clippy";
         };
         vtsls = {
+          enable = true;
           config = {
             filetypes = [
               "javascript"
@@ -151,6 +157,17 @@
               "typescript"
               "typescriptreact"
               "vue"
+            ];
+            # Vue hybrid mode: vue_ls handles template/style and forwards the
+            # TypeScript parts of SFCs to vtsls through this tsserver plugin.
+            settings.vtsls.tsserver.globalPlugins = [
+              {
+                name = "@vue/typescript-plugin";
+                location = "${config.programs.nixvim.lsp.servers.vue_ls.package}/lib/language-tools/packages/language-server";
+                languages = [ "vue" ];
+                configNamespace = "typescript";
+                enableForWorkspaceTypeScriptVersions = true;
+              }
             ];
           };
         };
