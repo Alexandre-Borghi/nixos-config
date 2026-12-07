@@ -172,6 +172,7 @@
           };
         };
         vue_ls.enable = true;
+        eslint.enable = true;
         tinymist = {
           enable = true;
           config = {
