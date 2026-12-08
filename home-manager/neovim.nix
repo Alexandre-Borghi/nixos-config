@@ -55,6 +55,76 @@
         key = "<leader>fg";
         action = "<cmd>FzfLua live_grep<CR>";
       }
+    ]
+    ++
+      map
+        (dir: {
+          mode = "t";
+          key = "<C-w>${dir}";
+          action = "<cmd>wincmd ${dir}<CR>";
+          options.desc = "Go to window ${dir}";
+        })
+        [
+          "h"
+          "j"
+          "k"
+          "l"
+        ]
+    ++ [
+      {
+        mode = "n";
+        key = "<leader>ac";
+        action = "<cmd>ClaudeCode<CR>";
+        options.desc = "Toggle Claude";
+      }
+      {
+        mode = "n";
+        key = "<leader>af";
+        action = "<cmd>ClaudeCodeFocus<CR>";
+        options.desc = "Focus Claude";
+      }
+      {
+        mode = "n";
+        key = "<leader>ar";
+        action = "<cmd>ClaudeCode --resume<CR>";
+        options.desc = "Resume Claude";
+      }
+      {
+        mode = "n";
+        key = "<leader>aC";
+        action = "<cmd>ClaudeCode --continue<CR>";
+        options.desc = "Continue Claude";
+      }
+      {
+        mode = "n";
+        key = "<leader>am";
+        action = "<cmd>ClaudeCodeSelectModel<CR>";
+        options.desc = "Select Claude model";
+      }
+      {
+        mode = "n";
+        key = "<leader>ab";
+        action = "<cmd>ClaudeCodeAdd %<CR>";
+        options.desc = "Add current buffer";
+      }
+      {
+        mode = "v";
+        key = "<leader>as";
+        action = "<cmd>ClaudeCodeSend<CR>";
+        options.desc = "Send to Claude";
+      }
+      {
+        mode = "n";
+        key = "<leader>aa";
+        action = "<cmd>ClaudeCodeDiffAccept<CR>";
+        options.desc = "Accept diff";
+      }
+      {
+        mode = "n";
+        key = "<leader>ad";
+        action = "<cmd>ClaudeCodeDiffDeny<CR>";
+        options.desc = "Deny diff";
+      }
     ];
     plugins = {
       fzf-lua.enable = true;
@@ -126,9 +196,39 @@
 
       web-devicons.enable = true;
       nvim-autopairs.enable = true;
-      which-key.enable = true;
+      which-key = {
+        enable = true;
+        settings.spec = [
+          {
+            __unkeyed-1 = "<leader>a";
+            group = "AI/Claude Code";
+          }
+        ];
+      };
       auto-session.enable = true;
+
+      claudecode = {
+        enable = true;
+        settings = {
+          track_selection = true;
+          focus_after_send = true;
+          terminal = {
+            split_side = "right";
+            split_width_percentage = 0.35;
+            provider = "native";
+            auto_close = true;
+          };
+          diff_opts = {
+            layout = "vertical";
+            open_in_new_tab = false;
+            keep_terminal_focus = false;
+          };
+        };
+      };
     };
+    # claude-code is already installed through home-manager
+    dependencies.claude-code.enable = false;
+
     lsp = {
       codelens.enable = true;
       documentColor.enable = true;
